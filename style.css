@@ -197,7 +197,10 @@ input[type="range"]::-moz-range-thumb {
 .cta-ghost { display: inline-flex; background: transparent; border: 2px solid var(--red); box-shadow: none; }
 .cta-ghost::after { display: none; }
 
-/* Rolagem 3D */
+/* Rolagem 3D: corta o que passar das laterais */
+main { overflow: hidden; }
+@supports (overflow: clip) { main { overflow: visible; overflow-x: clip; } }
+
 [data-3d] { will-change: transform, opacity; transform-origin: 50% 50%; backface-visibility: hidden; }
 
 /* Seções */
@@ -231,6 +234,77 @@ section h2 { font: 900 clamp(2.4rem, 6vw, 4rem)/.95 var(--display); text-transfo
 
 .footer { padding: 2rem clamp(1.25rem, 4vw, 3rem); border-top: 1px solid var(--line); color: var(--steel); font-size: .85rem; text-align: center; }
 
+
+/* Simular por */
+.modo { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 1rem; }
+.modo-label { font-size: .85rem; color: var(--steel); margin-right: 4px; }
+.modo label { cursor: pointer; }
+.modo input { position: absolute; opacity: 0; pointer-events: none; }
+.modo span:not(.modo-label) {
+  display: inline-flex; align-items: center; min-height: 36px; padding: 0 .9rem; border-radius: 999px;
+  border: 1px solid var(--line); font-size: .85rem; font-weight: 600; color: var(--steel);
+  transition: border-color .2s, color .2s, background .2s;
+}
+.modo input:checked + span { border-color: var(--red); color: var(--bone); background: rgba(225, 6, 50, .15); }
+.modo input:focus-visible + span { outline: 2px solid var(--red-hot); outline-offset: 2px; }
+
+/* Chamada da economia dentro do simulador */
+.economia {
+  display: block; margin-top: 1rem; padding: .75rem 1rem; border-radius: 10px;
+  background: rgba(255, 255, 255, .04); border: 1px dashed rgba(225, 6, 50, .5);
+  font-size: .9rem; color: #d6d0cb; text-decoration: none; transition: background .2s;
+}
+.economia strong { color: var(--red-hot); white-space: nowrap; }
+.economia:hover { background: rgba(225, 6, 50, .1); }
+
+/* Consórcio x financiamento */
+.compare { max-width: 1180px; margin: 0 auto; padding: clamp(4rem, 10vw, 8rem) clamp(1.25rem, 4vw, 3rem); display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+.compare-head p { margin-top: 1.25rem; color: #c9c3bd; max-width: 44ch; }
+.compare-head strong { color: var(--bone); white-space: nowrap; }
+.compare-box {
+  background: linear-gradient(160deg, #141418, var(--panel) 60%);
+  border: 1px solid var(--line); border-radius: 20px; padding: clamp(1.25rem, 3vw, 2rem);
+}
+.bar-row + .bar-row { margin-top: 1.5rem; }
+.bar-top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+.bar-top span { font-weight: 600; }
+.bar-top strong { font: 700 1.6rem/1 var(--display); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.bar { height: 14px; margin: .6rem 0 .4rem; background: #1d1d22; border-radius: 99px; overflow: hidden; }
+.bar-fill { display: block; height: 100%; width: 0; border-radius: 99px; transition: width .6s cubic-bezier(.2, .8, .2, 1); }
+.bar-cons { background: linear-gradient(90deg, var(--red), var(--red-hot)); box-shadow: 0 0 16px rgba(225, 6, 50, .6); }
+.bar-fin { background: repeating-linear-gradient(135deg, #5a5a63 0 8px, #46464e 8px 16px); }
+.bar-row small { display: block; line-height: 1.4; color: var(--steel); font-size: .82rem; }
+.saving { margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid var(--line); display: grid; }
+.saving span { color: var(--steel); font-size: .9rem; }
+.saving output { font: 900 clamp(2.6rem, 7vw, 3.8rem)/1.05 var(--display); color: var(--red-hot); text-shadow: 0 0 22px rgba(225, 6, 50, .5); font-variant-numeric: tabular-nums; }
+.fonte { margin-top: 1rem; font-size: .78rem; line-height: 1.5; color: var(--steel); }
+
+/* Dúvidas */
+.faq { max-width: 860px; margin: 0 auto; padding: clamp(4rem, 10vw, 8rem) clamp(1.25rem, 4vw, 3rem); }
+.faq-list { margin-top: 2rem; border-top: 1px solid var(--line); }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary {
+  list-style: none; cursor: pointer; padding: 1.15rem 2.5rem 1.15rem 0; position: relative;
+  font-weight: 600; font-size: 1.05rem;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after {
+  content: "+"; position: absolute; right: .25rem; top: 50%; transform: translateY(-50%);
+  font: 700 1.6rem/1 var(--display); color: var(--red-hot); transition: transform .25s;
+}
+.faq details[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+.faq details p { padding: 0 0 1.25rem; color: #c9c3bd; max-width: 62ch; }
+
+/* WhatsApp flutuante */
+.wa-float {
+  position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 30;
+  display: inline-flex; align-items: center; gap: .5rem; min-height: 52px; padding: 0 1.2rem 0 1rem;
+  border-radius: 999px; background: var(--red); color: #fff; text-decoration: none; font-weight: 600;
+  box-shadow: 0 10px 30px -6px rgba(225, 6, 50, .8);
+  transform: translateY(140%); opacity: 0; transition: transform .35s cubic-bezier(.2, .8, .2, 1), opacity .35s;
+}
+.wa-float.on { transform: none; opacity: 1; }
+
 /* Celular */
 @media (max-width: 1000px) {
   .timeline { grid-template-columns: 1fr 1fr; }
@@ -238,7 +312,7 @@ section h2 { font: 900 clamp(2.4rem, 6vw, 4rem)/.95 var(--display); text-transfo
 }
 @media (max-width: 860px) {
   .hero { grid-template-columns: 1fr; min-height: auto; padding-top: 1rem; }
-  .about { grid-template-columns: 1fr; }
+  .about, .compare { grid-template-columns: 1fr; }
   .portrait { max-width: 320px; }
   .timeline { grid-template-columns: 1fr; gap: 0; padding-left: 2rem; }
   .timeline::before { display: block; top: 0; bottom: 0; left: 6px; right: auto; width: 2px; height: auto; background: linear-gradient(var(--red), var(--ember), transparent); }
