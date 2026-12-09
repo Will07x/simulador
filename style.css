@@ -362,6 +362,44 @@ section h2 { max-width: 16ch; }
 .scene-art .rise { stroke: var(--bone); stroke-width: 3; }
 @keyframes speed { to { stroke-dashoffset: -84; } }
 
+
+/* Movimento dos desenhos */
+.scene-art g, .scene-art circle { transform-box: fill-box; }
+.scene-art.on .draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.4s cubic-bezier(.6, 0, .2, 1) forwards; }
+.scene-art.on .draw.slow { animation-duration: 2.4s; animation-delay: .4s; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.scene-art .road { stroke-dasharray: 24 18; }
+.scene-art.on .road { animation: road .5s linear infinite; }
+@keyframes road { to { stroke-dashoffset: 42; } }
+.scene-art.on .car { animation: bob .35s ease-in-out infinite alternate; }
+@keyframes bob { to { transform: translateY(-3px); } }
+.scene-art .wheel { transform-origin: center; }
+.scene-art.on .wheel { animation: spin .45s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.scene-art .lights { stroke: var(--bone); }
+.scene-art .win { fill: rgba(255, 45, 79, .15); }
+.scene-art.on .win { animation: lamp 2.6s ease-in-out infinite; }
+.scene-art.on .win.w2 { animation-delay: 1.3s; }
+@keyframes lamp { 50% { fill: rgba(255, 210, 120, .55); } }
+.scene-art .tree { transform-origin: 50% 100%; }
+.scene-art.on .tree { animation: sway 3s ease-in-out infinite alternate; }
+@keyframes sway { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+.scene-art .star { fill: var(--bone); stroke: none; }
+.scene-art.on .star { animation: twinkle 1.8s ease-in-out infinite; }
+.scene-art.on .star.s2 { animation-delay: .9s; }
+@keyframes twinkle { 50% { opacity: .15; } }
+.scene-art .hook { transform-origin: 50% 0; }
+.scene-art.on .hook { animation: swing 2.2s ease-in-out infinite alternate; }
+@keyframes swing { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
+.scene-art .beacon { fill: var(--red-hot); stroke: none; }
+.scene-art.on .beacon { animation: twinkle 1s steps(2) infinite; }
+.scene-art.on .blink { animation: twinkle 2.4s ease-in-out infinite; }
+.scene-art .line { stroke-dasharray: 1; }
+.scene-art.on .line { animation: chart 3.2s cubic-bezier(.6, 0, .2, 1) infinite; }
+@keyframes chart { 0% { stroke-dashoffset: 1; } 55%, 85% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+.scene-art.on .arrow { animation: arrow 3.2s ease infinite; }
+@keyframes arrow { 0%, 45% { opacity: 0; transform: translate(-10px, 10px); } 60%, 85% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+
 /* Celular */
 @media (max-width: 1000px) {
   .timeline { grid-template-columns: 1fr 1fr; }
@@ -388,5 +426,6 @@ section h2 { max-width: 16ch; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .letterbox { display: none; }
+  .scene-art .draw, .scene-art .line { stroke-dashoffset: 0 !important; }
   html { scroll-behavior: auto; }
 }
