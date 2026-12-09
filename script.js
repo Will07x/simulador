@@ -22,10 +22,6 @@ const valorInput = $("#valor");
 const faixa = $("#faixa");
 const parcelaEl = $("#parcela");
 const prazoEl = $("#prazo-txt");
-const cartaEl = $("#b-carta");
-const taxaLabelEl = $("#b-taxa-label");
-const taxaEl = $("#b-taxa");
-const totalEl = $("#b-total");
 const ctaEl = $("#cta-whatsapp");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -63,14 +59,10 @@ function mostrarParcela(destino, animar) {
 
 function render() {
   renderPendente = false;
-  const { p, total, taxa, parcela } = calcular();
+  const { p, parcela } = calcular();
   mostrarParcela(parcela, animarProximo);
   animarProximo = false;
   prazoEl.textContent = `por mês, em ${p.prazo} meses`;
-  cartaEl.textContent = brl(valor);
-  taxaLabelEl.textContent = `Acréscimo (${Math.round(p.acrescimo * 100)}%)`;
-  taxaEl.textContent = brl(taxa);
-  totalEl.textContent = brl(total);
   const pct = ((Math.min(Math.max(valor, p.min), p.max) - p.min) / (p.max - p.min)) * 100;
   faixa.style.setProperty("--pct", pct.toFixed(1) + "%");
 }

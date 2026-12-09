@@ -170,10 +170,6 @@ input[type="range"]::-moz-range-thumb {
 .parcela.pulse { animation: flash .6s ease-out; }
 @keyframes flash { 0% { filter: brightness(1.6); } 100% { filter: none; } }
 
-.breakdown { margin-top: 1.25rem; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
-.breakdown div { padding: .75rem .5rem 0 0; }
-.breakdown dt { font-size: .78rem; color: var(--steel); }
-.breakdown dd { font-weight: 600; font-size: .95rem; font-variant-numeric: tabular-nums; }
 
 .aviso {
   margin-top: 1.25rem; padding: .85rem 1rem; font-size: .85rem; line-height: 1.5;
@@ -253,8 +249,6 @@ section h2 { font: 900 clamp(2.4rem, 6vw, 4rem)/.95 var(--display); text-transfo
   .pill-hide-sm { display: none; }
   .pill { padding: 0 .9rem; }
   .brand { font-size: 1.3rem; }
-  .breakdown { grid-template-columns: 1fr 1fr; }
-  .breakdown div:last-child { grid-column: 1 / -1; }
   .cta { font-size: 1.15rem; }
 }
 
