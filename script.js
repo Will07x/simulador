@@ -2,9 +2,9 @@
    CONFIGURAÇÕES: troque aqui
    ========================================================= */
 // Seu WhatsApp com DDI + DDD, só números. Ex.: 5511999998888
-const WHATSAPP_NUMERO = "5500000000000";
+const WHATSAPP_NUMERO = "5511958328242";
 // Link do seu perfil no Instagram
-const INSTAGRAM_URL = "https://instagram.com/seu_perfil";
+const INSTAGRAM_URL = "https://www.instagram.com/williamalves.consorcio/";
 
 // Regras do simulador
 const PLANOS = {
