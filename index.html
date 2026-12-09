@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>William Alves | Consultor de consórcios</title>
-  <meta name="description" content="Simule a parcela do seu consórcio de veículo, imóvel ou investimento e monte sua estratégia com William Alves, consultor de consórcios na Ademicon.">
+  <meta name="description" content="Simule a parcela do seu consórcio de veículo, imóvel, construção ou investimento e monte sua estratégia com William Alves, consultor de consórcios na Ademicon.">
   <meta name="theme-color" content="#000000">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://will07x.github.io/simulador/">
@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;900&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
   <!-- Barras de cinema da abertura -->
@@ -45,12 +45,19 @@
         <p class="kicker">Consultor de consórcios na Ademicon</p>
         <h1>Sua próxima conquista começa com um número.</h1>
         <p class="lead">Escolha o que você quer conquistar, digite o valor da carta e veja na hora uma estimativa da sua parcela. Depois a gente monta a estratégia juntos.</p>
+        <ul class="trust">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>Sem juros, só taxa de administração</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6l8-3z" /></svg>Fiscalizado pelo Banco Central</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19l1.3-3.9A8 8 0 1 1 8.8 18.7L4 19z" /></svg>Atendimento direto no WhatsApp</li>
+        </ul>
       </div>
 
       <form class="console" id="simulador" autocomplete="off" data-3d>
-        <fieldset class="switch" aria-label="Tipo de consórcio">
+        <fieldset class="switch" aria-label="O que você quer conquistar">
           <label><input type="radio" name="tipo" value="veiculo" checked><span>Veículos</span></label>
-          <label><input type="radio" name="tipo" value="imovel"><span>Imóvel ou investimento</span></label>
+          <label><input type="radio" name="tipo" value="imovel"><span>Imóvel</span></label>
+          <label><input type="radio" name="tipo" value="construir"><span>Construir</span></label>
+          <label><input type="radio" name="tipo" value="investimento"><span>Investimento</span></label>
         </fieldset>
 
         <div class="modo" role="radiogroup" aria-label="Simular por">
@@ -87,6 +94,16 @@
           Monte sua estratégia com o consultor
         </a>
       </form>
+    </section>
+
+    <!-- ============ COMO FUNCIONA ============ -->
+    <section class="steps" id="como-funciona">
+      <h2 data-3d>Como funciona</h2>
+      <ol class="steps-list">
+        <li data-3d><span class="step-n">1</span><h3>Simule</h3><p>Escolha o que quer conquistar e veja a parcela que cabe no seu bolso.</p></li>
+        <li data-3d><span class="step-n">2</span><h3>Fale comigo</h3><p>Toque no botão e a sua simulação chega pronta no meu WhatsApp.</p></li>
+        <li data-3d><span class="step-n">3</span><h3>Monte seu plano</h3><p>Eu apresento os grupos disponíveis e a estratégia de lance para você ser contemplado.</p></li>
+      </ol>
     </section>
 
     <!-- ============ CONSÓRCIO x FINANCIAMENTO ============ -->
@@ -194,6 +211,6 @@
     <span>Falar no WhatsApp</span>
   </a>
 
-  <script src="script.js?v=6"></script>
+  <script src="script.js?v=7"></script>
 </body>
 </html>

@@ -121,7 +121,7 @@ h1 {
   background: linear-gradient(90deg, transparent, var(--red-hot), transparent);
 }
 
-.switch { border: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; background: var(--black); border-radius: 12px; border: 1px solid var(--line); }
+.switch { border: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 4px; background: var(--black); border-radius: 12px; border: 1px solid var(--line); }
 .switch label { cursor: pointer; }
 .switch input { position: absolute; opacity: 0; pointer-events: none; }
 .switch span {
@@ -313,6 +313,20 @@ section h2 { font: 900 clamp(2.4rem, 6vw, 4rem)/.95 var(--display); text-transfo
 }
 .wa-float.on { transform: none; opacity: 1; }
 
+
+/* Faixa de confiança */
+.trust { list-style: none; margin-top: 1.75rem; display: flex; flex-wrap: wrap; gap: .6rem 1.25rem; }
+.trust li { display: inline-flex; align-items: center; gap: .5rem; font-size: .92rem; font-weight: 500; color: #e4ded8; }
+.trust svg { width: 20px; height: 20px; flex: none; padding: 3px; border-radius: 50%; background: rgba(225, 6, 50, .18); fill: none; stroke: var(--red-hot); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Como funciona */
+.steps { max-width: 1180px; margin: 0 auto; padding: clamp(3rem, 8vw, 6rem) clamp(1.25rem, 4vw, 3rem) 0; }
+.steps-list { list-style: none; margin-top: 2.5rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+.steps-list li { padding: 1.5rem; border: 1px solid var(--line); border-radius: 18px; background: linear-gradient(160deg, #141418, var(--panel) 70%); }
+.step-n { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--red); color: #fff; font: 900 1.5rem/1 var(--display); box-shadow: 0 0 20px rgba(225, 6, 50, .5); }
+.steps-list h3 { margin: 1rem 0 .4rem; font: 700 1.8rem/1.05 var(--display); text-transform: uppercase; }
+.steps-list p { color: #c9c3bd; }
+
 /* Celular */
 @media (max-width: 1000px) {
   .timeline { grid-template-columns: 1fr 1fr; }
@@ -320,7 +334,7 @@ section h2 { font: 900 clamp(2.4rem, 6vw, 4rem)/.95 var(--display); text-transfo
 }
 @media (max-width: 860px) {
   .hero { grid-template-columns: 1fr; min-height: auto; padding-top: 1rem; }
-  .about, .compare { grid-template-columns: 1fr; }
+  .about, .compare, .steps-list { grid-template-columns: 1fr; }
   .portrait { max-width: 320px; }
   .timeline { grid-template-columns: 1fr; gap: 0; padding-left: 2rem; }
   .timeline::before { display: block; top: 0; bottom: 0; left: 6px; right: auto; width: 2px; height: auto; background: linear-gradient(var(--red), var(--ember), transparent); }
@@ -328,6 +342,7 @@ section h2 { font: 900 clamp(2.4rem, 6vw, 4rem)/.95 var(--display); text-transfo
   .timeline li::before { top: .3rem; left: -2rem; }
 }
 @media (max-width: 480px) {
+  .switch { grid-template-columns: 1fr 1fr; }
   .pill-hide-sm { display: none; }
   .pill { padding: 0 .9rem; }
   .brand { font-size: 1.3rem; }

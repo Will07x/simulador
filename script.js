@@ -21,10 +21,23 @@ const PLANOS = {
     fin: { taxaMes: 1.81, prazo: 60, entrada: 0.30, rotulo: "veículos" },
   },
   imovel: {
-    nome: "Imóvel ou investimento", acrescimo: 0.24, prazo: 220,
+    nome: "Imóvel", acrescimo: 0.24, prazo: 220,
     carta:   { min: 100000, max: 2000000, passo: 10000, inicial: 300000 },
     parcela: { min: 500,    max: 12000,   passo: 100,   inicial: 1700 },
     fin: { taxaMes: 0.96, prazo: 220, entrada: 0.30, rotulo: "imóvel" },
+  },
+  // Construir e Investimento seguem a mesma regra do imóvel
+  construir: {
+    nome: "Construir", acrescimo: 0.24, prazo: 220,
+    carta:   { min: 100000, max: 2000000, passo: 10000, inicial: 300000 },
+    parcela: { min: 500,    max: 12000,   passo: 100,   inicial: 1700 },
+    fin: { taxaMes: 0.96, prazo: 220, entrada: 0.30, rotulo: "construção" },
+  },
+  investimento: {
+    nome: "Investimento", acrescimo: 0.24, prazo: 220,
+    carta:   { min: 100000, max: 2000000, passo: 10000, inicial: 300000 },
+    parcela: { min: 500,    max: 12000,   passo: 100,   inicial: 1700 },
+    fin: { taxaMes: 0.96, prazo: 220, entrada: 0.30, rotulo: "investimento" },
   },
 };
 /* ========================================================= */
