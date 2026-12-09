@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>William Alves | Estratégia em consórcio</title>
+  <meta name="description" content="Simule a parcela do seu consórcio de veículo ou imóvel e monte sua estratégia com o William Alves.">
+  <meta name="theme-color" content="#000000">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;900&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Barras de cinema da abertura -->
+  <div class="letterbox" aria-hidden="true"><span></span><span></span></div>
+  <div class="grid-floor" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#inicio">William Alves</a>
+    <nav>
+      <a href="#simulador">Simulador</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#" class="js-instagram" target="_blank" rel="noopener">Instagram</a>
+    </nav>
+  </header>
+
+  <main id="inicio">
+    <!-- ============ HERO + SIMULADOR ============ -->
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="kicker">Especialista em estratégia de investimentos</p>
+        <h1>Sua próxima conquista começa com um número.</h1>
+        <p class="lead">Escolha o que você quer conquistar, digite o valor da carta e veja na hora uma estimativa da sua parcela. Depois a gente monta a estratégia juntos.</p>
+      </div>
+
+      <form class="console" id="simulador" autocomplete="off" onsubmit="return false">
+        <fieldset class="switch" role="radiogroup" aria-label="Tipo de consórcio">
+          <label><input type="radio" name="tipo" value="veiculo" checked><span>Veículo ou moto</span></label>
+          <label><input type="radio" name="tipo" value="imovel"><span>Imóvel</span></label>
+        </fieldset>
+
+        <label class="field" for="valor">
+          <span>Valor da carta</span>
+          <div class="money">
+            <em>R$</em>
+            <input id="valor" inputmode="numeric" value="80.000" aria-describedby="valor-dica">
+          </div>
+        </label>
+        <input type="range" id="faixa" min="20000" max="300000" step="5000" value="80000" aria-label="Ajustar valor da carta">
+        <small id="valor-dica" class="hint">Arraste ou digite o valor que você quer.</small>
+
+        <div class="readout" aria-live="polite">
+          <span class="readout-label">Parcela estimada</span>
+          <output id="parcela" class="parcela">R$ 0</output>
+          <span class="readout-sub" id="prazo-txt">por mês, em 90 meses</span>
+        </div>
+
+        <dl class="breakdown">
+          <div><dt>Carta</dt><dd id="b-carta">R$ 0</dd></div>
+          <div><dt id="b-taxa-label">Acréscimo (16%)</dt><dd id="b-taxa">R$ 0</dd></div>
+          <div><dt>Total no plano</dt><dd id="b-total">R$ 0</dd></div>
+        </dl>
+
+        <p class="aviso" role="note">
+          <strong>Isto é uma simulação.</strong> O valor real da parcela depende do grupo, inclusive de grupos já em andamento. Fale comigo para ver as condições do seu caso.
+        </p>
+
+        <a class="cta" id="cta-whatsapp" href="#" target="_blank" rel="noopener">
+          Monte sua estratégia com o consultor
+        </a>
+      </form>
+    </section>
+
+    <!-- ============ SOBRE ============ -->
+    <section class="about" id="sobre">
+      <div class="portrait">
+        <!-- Troque pela sua foto: coloque o arquivo em img/william.jpg e descomente a linha abaixo -->
+        <!-- <img src="img/william.jpg" alt="William Alves"> -->
+        <span class="portrait-ph">Sua foto aqui</span>
+      </div>
+      <div class="about-copy">
+        <h2>Prazer, sou o William.</h2>
+        <!-- EDITE: seu texto de apresentação -->
+        <p>Ajudo pessoas a comprar carro, moto ou imóvel sem pagar juros de financiamento, usando o consórcio como estratégia de investimento.</p>
+        <p>Meu trabalho é entender o seu momento, escolher o grupo certo e montar um plano para você ser contemplado com segurança.</p>
+      </div>
+    </section>
+
+    <!-- ============ TRAJETÓRIA ============ -->
+    <section class="journey">
+      <h2>Minha trajetória</h2>
+      <!-- EDITE: troque os anos e os textos pela sua história -->
+      <ol class="timeline">
+        <li><time>20XX</time><h3>O começo</h3><p>Conte aqui como você começou e o que te trouxe para o mercado financeiro.</p></li>
+        <li><time>20XX</time><h3>A virada</h3><p>Conte um momento marcante: primeira grande venda, certificação ou empresa parceira.</p></li>
+        <li><time>20XX</time><h3>Hoje</h3><p>Quantos clientes você já ajudou e o que você entrega de diferente.</p></li>
+      </ol>
+    </section>
+
+    <!-- ============ INSTAGRAM ============ -->
+    <section class="insta">
+      <h2>Conteúdo toda semana no Instagram.</h2>
+      <p>Dicas de consórcio, bastidores e histórias de clientes contemplados.</p>
+      <a class="cta cta-ghost js-instagram" href="#" target="_blank" rel="noopener">Seguir no Instagram</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© <span id="ano"></span> William Alves. Valores do simulador são estimativas e não representam proposta.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
