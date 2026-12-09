@@ -15,8 +15,8 @@ const INSTAGRAM_URL = "https://www.instagram.com/williamalves.consorcio/";
 const PLANOS = {
   veiculo: {
     nome: "Veículos", acrescimo: 0.16, prazo: 90,
-    carta:   { min: 20000,  max: 300000,  passo: 5000,  inicial: 80000 },
-    parcela: { min: 300,    max: 4000,    passo: 50,    inicial: 1000 },
+    carta:   { min: 20000,  max: 300000,  passo: 5000,  inicial: 100000 },
+    parcela: { min: 300,    max: 4000,    passo: 50,    inicial: 1300 },
     fin: { taxaMes: 1.81, prazo: 60, rotulo: "veículos" },
   },
   imovel: {
