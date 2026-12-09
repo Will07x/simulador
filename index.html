@@ -55,22 +55,22 @@
 
         <div class="modo" role="radiogroup" aria-label="Simular por">
           <span class="modo-label">Simular por</span>
-          <label><input type="radio" name="modo" value="carta" checked><span>Valor da carta</span></label>
-          <label><input type="radio" name="modo" value="parcela"><span>Parcela que cabe no bolso</span></label>
+          <label><input type="radio" name="modo" value="parcela" checked><span>Parcela que cabe no bolso</span></label>
+          <label><input type="radio" name="modo" value="carta"><span>Valor da carta</span></label>
         </div>
 
         <label class="field" for="valor">
-          <span id="valor-label">Valor da carta</span>
+          <span id="valor-label">Quanto você quer pagar por mês</span>
           <span class="money">
             <em>R$</em>
-            <input id="valor" inputmode="numeric" enterkeyhint="done" value="100.000" aria-describedby="valor-dica">
+            <input id="valor" inputmode="numeric" enterkeyhint="done" value="1.300" aria-describedby="valor-dica">
           </span>
         </label>
-        <input type="range" id="faixa" min="20000" max="300000" step="5000" value="100000" aria-label="Ajustar valor">
+        <input type="range" id="faixa" min="300" max="4000" step="50" value="1300" aria-label="Ajustar valor">
         <small id="valor-dica" class="hint">Arraste ou digite o valor.</small>
 
         <div class="readout" aria-live="polite">
-          <span class="readout-label" id="readout-label">Parcela estimada</span>
+          <span class="readout-label" id="readout-label">Carta que você alcança</span>
           <output id="parcela" class="parcela">R$ 0</output>
           <span class="readout-sub" id="prazo-txt">por mês, em 90 meses</span>
         </div>
@@ -104,8 +104,9 @@
         </div>
         <div class="bar-row">
           <div class="bar-top"><span>Financiamento</span><strong id="cmp-fin-total">R$ 0</strong></div>
-          <div class="bar"><i class="bar-fill bar-fin" id="bar-fin"></i></div>
+          <div class="bar bar-stack"><i class="bar-fill bar-ent" id="bar-ent"></i><i class="bar-fill bar-fin" id="bar-fin"></i></div>
           <small id="cmp-fin-parc">R$ 0 por mês em 60 meses, com juros</small>
+          <p class="entrada"><b>+ Entrada de cerca de 30%:</b> <strong id="cmp-entrada">R$ 0</strong> à vista, logo no início. No consórcio não tem entrada.</p>
         </div>
 
         <div class="saving">
@@ -113,7 +114,7 @@
           <output id="cmp-economia">R$ 0</output>
         </div>
 
-        <p class="fonte" id="cmp-fonte">Estimativa. O financiamento usa a tabela Price com a taxa mediana dos bancos informada ao Banco Central (veículos: nov/2026; imóvel: out/2026). Não inclui entrada, IOF, seguros, TR nem os reajustes anuais do consórcio.</p>
+        <p class="fonte" id="cmp-fonte">Estimativa. O financiamento usa a tabela Price com a taxa mediana dos bancos informada ao Banco Central (veículos: nov/2026; imóvel: out/2026). O total do financiamento soma a entrada de 30% e as parcelas sobre os 70% financiados. Não inclui IOF, seguros, TR nem os reajustes anuais do consórcio.</p>
       </div>
     </section>
 

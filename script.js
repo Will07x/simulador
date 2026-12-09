@@ -9,7 +9,8 @@ const INSTAGRAM_URL = "https://www.instagram.com/williamalves.consorcio/";
 // Regras do simulador
 // carta: faixa do controle quando simula pelo valor da carta
 // parcela: faixa do controle quando simula pela parcela
-// fin: financiamento usado na comparação (taxa ao mês, em %, e prazo em meses)
+// fin: financiamento usado na comparação (taxa ao mês em %, prazo em meses
+//   e entrada exigida, em fração do valor: 0.30 = 30%)
 //   Taxas = mediana dos bancos no Banco Central (veículos: 17 a 24/nov/2026;
 //   imóvel: taxas de mercado pós-fixadas na TR, out/2026). Atualize quando quiser.
 const PLANOS = {
@@ -17,13 +18,13 @@ const PLANOS = {
     nome: "Veículos", acrescimo: 0.16, prazo: 90,
     carta:   { min: 20000,  max: 300000,  passo: 5000,  inicial: 100000 },
     parcela: { min: 300,    max: 4000,    passo: 50,    inicial: 1300 },
-    fin: { taxaMes: 1.81, prazo: 60, rotulo: "veículos" },
+    fin: { taxaMes: 1.81, prazo: 60, entrada: 0.30, rotulo: "veículos" },
   },
   imovel: {
     nome: "Imóvel ou investimento", acrescimo: 0.24, prazo: 220,
     carta:   { min: 100000, max: 2000000, passo: 10000, inicial: 300000 },
     parcela: { min: 500,    max: 12000,   passo: 100,   inicial: 1700 },
-    fin: { taxaMes: 0.96, prazo: 220, rotulo: "imóvel" },
+    fin: { taxaMes: 0.96, prazo: 220, entrada: 0.30, rotulo: "imóvel" },
   },
 };
 /* ========================================================= */
@@ -43,8 +44,8 @@ const waFloat = $("#wa-float");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 let tipo = "veiculo";
-let modo = "carta"; // "carta" ou "parcela"
-let valor = PLANOS.veiculo.carta.inicial;
+let modo = "parcela"; // "parcela" ou "carta"
+let valor = PLANOS.veiculo.parcela.inicial;
 let destaqueMostrado = 0;
 let animId = 0;
 let renderPendente = false;
@@ -67,9 +68,11 @@ function calcular() {
     carta = (parcela * p.prazo) / (1 + p.acrescimo);
   }
   const totalCons = parcela * p.prazo;
-  const parcelaFin = carta > 0 ? price(carta, p.fin.taxaMes, p.fin.prazo) : 0;
-  const totalFin = parcelaFin * p.fin.prazo;
-  return { p, carta, parcela, totalCons, parcelaFin, totalFin, economia: Math.max(0, totalFin - totalCons) };
+  const entrada = carta * p.fin.entrada;
+  const financiado = carta - entrada;
+  const parcelaFin = financiado > 0 ? price(financiado, p.fin.taxaMes, p.fin.prazo) : 0;
+  const totalFin = entrada + parcelaFin * p.fin.prazo;
+  return { p, carta, parcela, totalCons, entrada, parcelaFin, totalFin, economia: Math.max(0, totalFin - totalCons) };
 }
 
 // Contagem só quando troca tipo ou modo; ao arrastar, o número muda direto (sem travar)
@@ -120,9 +123,11 @@ function render() {
   $("#cmp-cons-parc").textContent = `${brl(r.parcela)} por mês em ${p.prazo} meses, sem juros`;
   $("#cmp-fin-parc").textContent = `${brl(r.parcelaFin)} por mês em ${p.fin.prazo} meses, com juros de ${p.fin.taxaMes.toFixed(2).replace(".", ",")}% ao mês`;
   $("#cmp-economia").textContent = brl0(r.economia);
+  $("#cmp-entrada").textContent = brl0(r.entrada);
   const maior = Math.max(r.totalCons, r.totalFin) || 1;
   $("#bar-cons").style.width = ((r.totalCons / maior) * 100).toFixed(1) + "%";
-  $("#bar-fin").style.width = ((r.totalFin / maior) * 100).toFixed(1) + "%";
+  $("#bar-ent").style.width = ((r.entrada / maior) * 100).toFixed(1) + "%";
+  $("#bar-fin").style.width = (((r.totalFin - r.entrada) / maior) * 100).toFixed(1) + "%";
 }
 
 // No máximo uma atualização por quadro
@@ -185,7 +190,7 @@ for (const a of [ctaEl, waFloat]) {
 document.querySelectorAll(".js-instagram").forEach((a) => (a.href = INSTAGRAM_URL));
 $("#ano").textContent = new Date().getFullYear();
 
-setValor(valor);
+aplicarFaixa();
 ctaEl.href = waFloat.href = linkWhatsApp();
 
 // Botão flutuante aparece quando o botão principal já ficou para trás
