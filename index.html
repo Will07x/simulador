@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;900&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
   <!-- Barras de cinema da abertura -->
@@ -43,7 +43,7 @@
     <section class="hero">
       <div class="hero-copy" data-3d>
         <p class="kicker">Consultor de consórcios na Ademicon</p>
-        <h1>Sua próxima conquista começa com um número.</h1>
+        <h1><span>Sua próxima</span> <span>conquista</span> <span>começa com</span> <span>um número.</span></h1>
         <p class="lead">Escolha o que você quer conquistar, digite o valor da carta e veja na hora uma estimativa da sua parcela. Depois a gente monta a estratégia juntos.</p>
         <ul class="trust">
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>Sem juros, só taxa de administração</li>
@@ -53,6 +53,42 @@
       </div>
 
       <form class="console" id="simulador" autocomplete="off" data-3d>
+          <!-- Cenário que muda com o objetivo escolhido -->
+      <div class="scene" aria-hidden="true">
+        <svg class="scene-art on" data-scene="veiculo" viewBox="0 120 800 230">
+          <path d="M40 300h720" class="ground"/>
+          <path d="M120 290c0-30 20-48 60-56l110-22c40-34 90-62 170-62 70 0 120 22 165 60l70 10c40 6 60 30 60 70"/>
+          <path d="M300 214l40-40c30-24 70-34 120-34 50 0 86 12 118 40l30 34"/>
+          <path d="M455 140v74M300 214h308"/>
+          <circle cx="235" cy="292" r="42"/><circle cx="235" cy="292" r="18"/>
+          <circle cx="600" cy="292" r="42"/><circle cx="600" cy="292" r="18"/>
+          <path d="M700 250h40M120 262h-30" />
+          <path d="M20 200h70M0 230h60M30 170h40" class="speed"/>
+        </svg>
+        <svg class="scene-art" data-scene="imovel" viewBox="0 95 800 245">
+          <path d="M40 330h720" class="ground"/>
+          <path d="M180 330V190h300v140M150 190h360"/>
+          <path d="M480 330V120h200v210M460 120h240"/>
+          <path d="M220 230h80v60h-80zM340 230h100v100M520 160h120v70H520zM520 260h50v70"/>
+          <path d="M590 290h50"/>
+          <path d="M110 330v-60M110 270c-30-10-36-50-6-70 6-30 46-34 58-8 30 4 34 46 8 60-10 20-40 26-60 18z"/>
+        </svg>
+        <svg class="scene-art" data-scene="construir" viewBox="0 10 800 340">
+          <path d="M40 340h720" class="ground"/>
+          <path d="M210 340V60M240 340V60M210 60h30M210 100l30 30M240 100l-30 30M210 160l30 30M240 160l-30 30M210 220l30 30M240 220l-30 30M210 280l30 30M240 280l-30 30"/>
+          <path d="M120 60h560M180 60l45-40 45 40M120 60v30h60"/>
+          <path d="M600 60v90M585 150h30v24h-30z"/>
+          <path d="M420 340V200h260v140M420 270h260M420 200h260M507 200v140M593 200v140"/>
+          <path d="M420 200l87 70M507 200l86 70M593 200l87 70" class="thin"/>
+        </svg>
+        <svg class="scene-art" data-scene="investimento" viewBox="0 50 800 310">
+          <path d="M40 350h720" class="ground"/>
+          <path d="M110 350V250h70v100M200 350V190h80v160M300 350V230h60v120M380 350V140h90v210M490 350V210h70v140M580 350V170h80v180"/>
+          <path d="M215 210h50M215 240h50M395 170h60M395 200h60M395 230h60M595 200h50M595 230h50" class="thin"/>
+          <path d="M80 300l140-60 110 30 140-110 110 40 150-130" class="rise"/>
+          <path d="M690 70l40-0 0 40" class="rise"/>
+        </svg>
+      </div>
         <fieldset class="switch" aria-label="O que você quer conquistar">
           <label><input type="radio" name="tipo" value="veiculo" checked><span>Veículos</span></label>
           <label><input type="radio" name="tipo" value="imovel"><span>Imóvel</span></label>
@@ -211,6 +247,6 @@
     <span>Falar no WhatsApp</span>
   </a>
 
-  <script src="script.js?v=7"></script>
+  <script src="script.js?v=9"></script>
 </body>
 </html>

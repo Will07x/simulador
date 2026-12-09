@@ -175,8 +175,10 @@ valorInput.addEventListener("focus", () => valorInput.select());
 faixa.addEventListener("input", () => setValor(Number(faixa.value), "faixa"));
 $("#simulador").addEventListener("submit", (e) => { e.preventDefault(); valorInput.blur(); });
 
+const cenas = document.querySelectorAll(".scene-art");
+function trocarCena() { cenas.forEach((c) => c.classList.toggle("on", c.dataset.scene === tipo)); }
 document.querySelectorAll('input[name="tipo"]').forEach((r) =>
-  r.addEventListener("change", () => { tipo = r.value; aplicarFaixa(); })
+  r.addEventListener("change", () => { tipo = r.value; trocarCena(); aplicarFaixa(); })
 );
 document.querySelectorAll('input[name="modo"]').forEach((r) =>
   r.addEventListener("change", () => { modo = r.value; aplicarFaixa(); })
