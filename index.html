@@ -3,9 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>William Alves | Estratégia em consórcio</title>
-  <meta name="description" content="Simule a parcela do seu consórcio de veículo ou imóvel e monte sua estratégia com o William Alves.">
+  <title>William Alves | Consultor de consórcios</title>
+  <meta name="description" content="Simule a parcela do seu consórcio de veículo, imóvel ou investimento e monte sua estratégia com William Alves, consultor de consórcios na Ademicon.">
   <meta name="theme-color" content="#000000">
+  <meta property="og:title" content="William Alves | Consultor de consórcios">
+  <meta property="og:description" content="Simule sua parcela e monte sua estratégia de consórcio pelo WhatsApp.">
+  <meta property="og:image" content="img/william.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;900&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -18,34 +21,37 @@
 
   <header class="topbar">
     <a class="brand" href="#inicio">William Alves</a>
-    <nav>
-      <a href="#simulador">Simulador</a>
-      <a href="#sobre">Sobre</a>
-      <a href="#" class="js-instagram" target="_blank" rel="noopener">Instagram</a>
+    <nav class="nav">
+      <a class="pill" href="#simulador">Simular</a>
+      <a class="pill pill-hide-sm" href="#sobre">Sobre mim</a>
+      <a class="pill pill-hot js-instagram" href="#" target="_blank" rel="noopener" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg>
+        <span class="pill-hide-sm">Instagram</span>
+      </a>
     </nav>
   </header>
 
   <main id="inicio">
     <!-- ============ HERO + SIMULADOR ============ -->
     <section class="hero">
-      <div class="hero-copy">
-        <p class="kicker">Especialista em estratégia de investimentos</p>
+      <div class="hero-copy" data-3d>
+        <p class="kicker">Consultor de consórcios na Ademicon</p>
         <h1>Sua próxima conquista começa com um número.</h1>
         <p class="lead">Escolha o que você quer conquistar, digite o valor da carta e veja na hora uma estimativa da sua parcela. Depois a gente monta a estratégia juntos.</p>
       </div>
 
-      <form class="console" id="simulador" autocomplete="off" onsubmit="return false">
-        <fieldset class="switch" role="radiogroup" aria-label="Tipo de consórcio">
-          <label><input type="radio" name="tipo" value="veiculo" checked><span>Veículo ou moto</span></label>
-          <label><input type="radio" name="tipo" value="imovel"><span>Imóvel</span></label>
+      <form class="console" id="simulador" autocomplete="off" data-3d>
+        <fieldset class="switch" aria-label="Tipo de consórcio">
+          <label><input type="radio" name="tipo" value="veiculo" checked><span>Veículos</span></label>
+          <label><input type="radio" name="tipo" value="imovel"><span>Imóvel ou investimento</span></label>
         </fieldset>
 
         <label class="field" for="valor">
           <span>Valor da carta</span>
-          <div class="money">
+          <span class="money">
             <em>R$</em>
-            <input id="valor" inputmode="numeric" value="80.000" aria-describedby="valor-dica">
-          </div>
+            <input id="valor" inputmode="numeric" enterkeyhint="done" value="80.000" aria-describedby="valor-dica">
+          </span>
         </label>
         <input type="range" id="faixa" min="20000" max="300000" step="5000" value="80000" aria-label="Ajustar valor da carta">
         <small id="valor-dica" class="hint">Arraste ou digite o valor que você quer.</small>
@@ -74,35 +80,32 @@
 
     <!-- ============ SOBRE ============ -->
     <section class="about" id="sobre">
-      <div class="portrait">
-        <!-- Troque pela sua foto: coloque o arquivo em img/william.jpg e descomente a linha abaixo -->
-        <!-- <img src="img/william.jpg" alt="William Alves"> -->
-        <span class="portrait-ph">Sua foto aqui</span>
+      <div class="portrait" data-3d>
+        <img src="img/william.jpg" alt="William Alves, consultor de consórcios" width="720" height="964" loading="lazy">
       </div>
-      <div class="about-copy">
+      <div class="about-copy" data-3d>
         <h2>Prazer, sou o William.</h2>
-        <!-- EDITE: seu texto de apresentação -->
-        <p>Ajudo pessoas a comprar carro, moto ou imóvel sem pagar juros de financiamento, usando o consórcio como estratégia de investimento.</p>
-        <p>Meu trabalho é entender o seu momento, escolher o grupo certo e montar um plano para você ser contemplado com segurança.</p>
+        <p>Hoje, na Ademicon Jardim Avelino, em São Paulo, coloco minha experiência a serviço de um propósito: ajudar pessoas a conquistar a casa própria, comprar ou trocar de veículo e construir patrimônio com planejamento.</p>
+        <p>Minha consultoria começa por entender o que você quer realizar, o prazo que tem em mente e o que cabe no seu orçamento. Com isso, explico os custos, as parcelas e as formas de contemplação para que você tenha clareza e possa decidir se o consórcio faz sentido para o seu momento.</p>
       </div>
     </section>
 
     <!-- ============ TRAJETÓRIA ============ -->
     <section class="journey">
-      <h2>Minha trajetória</h2>
-      <!-- EDITE: troque os anos e os textos pela sua história -->
+      <h2 data-3d>Minha trajetória</h2>
       <ol class="timeline">
-        <li><time>20XX</time><h3>O começo</h3><p>Conte aqui como você começou e o que te trouxe para o mercado financeiro.</p></li>
-        <li><time>20XX</time><h3>A virada</h3><p>Conte um momento marcante: primeira grande venda, certificação ou empresa parceira.</p></li>
-        <li><time>20XX</time><h3>Hoje</h3><p>Quantos clientes você já ajudou e o que você entrega de diferente.</p></li>
+        <li data-3d><time>Aos 12 anos</time><h3>Primeiras vendas</h3><p>Comecei a trabalhar com vendas ainda criança e nunca mais parei.</p></li>
+        <li data-3d><time>Aymoré</time><h3>Mercado financeiro</h3><p>Entrei no mercado financeiro como estagiário.</p></li>
+        <li data-3d><time>Santander, 7 anos</time><h3>De caixa a gerente</h3><p>Fui promovido a gerente de contas e ganhei experiência em investimentos, orientando cada cliente pela sua realidade financeira.</p></li>
+        <li data-3d><time>Hoje</time><h3>Ademicon</h3><p>Consultor de consórcios na Ademicon Jardim Avelino, em São Paulo.</p></li>
       </ol>
     </section>
 
     <!-- ============ INSTAGRAM ============ -->
-    <section class="insta">
+    <section class="insta" data-3d>
       <h2>Conteúdo toda semana no Instagram.</h2>
-      <p>Dicas de consórcio, bastidores e histórias de clientes contemplados.</p>
-      <a class="cta cta-ghost js-instagram" href="#" target="_blank" rel="noopener">Seguir no Instagram</a>
+      <p>Dicas de consórcio, bastidores e histórias de quem já conquistou.</p>
+      <a class="cta cta-ghost js-instagram" href="#" target="_blank" rel="noopener">Seguir @williamalves.consorcio</a>
     </section>
   </main>
 
